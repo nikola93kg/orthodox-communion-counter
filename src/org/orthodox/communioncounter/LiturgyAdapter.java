@@ -57,6 +57,7 @@ public class LiturgyAdapter extends BaseAdapter {
         ViewHolder holder;
         if (convertView == null) {
             convertView = inflater.inflate(R.layout.item_liturgy_record, parent, false);
+            Fonts.apply(convertView);
             holder = new ViewHolder();
             holder.tvFeast = convertView.findViewById(R.id.tv_record_feast);
             holder.tvDate = convertView.findViewById(R.id.tv_record_date);

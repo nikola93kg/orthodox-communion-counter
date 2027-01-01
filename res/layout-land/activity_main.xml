@@ -71,6 +71,8 @@
                     android:layout_weight="1"
                     android:layout_marginRight="10dp"
                     android:contentDescription="@string/undo_description"
+                    android:fontFamily="serif"
+                    android:tag="number"
                     android:text="@string/btn_undo"
                     android:textSize="22sp"
                     android:textStyle="bold" />

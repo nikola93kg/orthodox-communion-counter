@@ -32,6 +32,7 @@ echo "[1/6] Compiling resources with aapt2..."
 echo "[2/6] Linking resources and generating R.java..."
 "$AAPT2" link -I "$PLATFORM" \
     --manifest AndroidManifest.xml \
+    -A assets \
     -o build/base.apk \
     --java build/gen \
     --auto-add-overlay \
@@ -48,6 +49,7 @@ javac --release 8 -encoding UTF-8 -cp "$PLATFORM" -d build/classes \
     src/org/orthodox/communioncounter/cloud/ChronicleSync.java \
     src/org/orthodox/communioncounter/LiturgyAdapter.java \
     src/org/orthodox/communioncounter/CounterView.java \
+    src/org/orthodox/communioncounter/Fonts.java \
     src/org/orthodox/communioncounter/Dialogs.java \
     src/org/orthodox/communioncounter/MainActivity.java \
     src/org/orthodox/communioncounter/ChronicleActivity.java
