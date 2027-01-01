@@ -19,6 +19,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import org.orthodox.communioncounter.cloud.ChronicleSync;
 import org.orthodox.communioncounter.db.LiturgyDbHelper;
 import org.orthodox.communioncounter.model.ChronicleCsv;
 import org.orthodox.communioncounter.model.LiturgyRecord;
@@ -31,11 +32,13 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-public class ChronicleActivity extends Activity {
+public class ChronicleActivity extends Activity implements ChronicleSync.Listener {
 
     private static final int REQUEST_EXPORT = 1;
 
     private LiturgyDbHelper dbHelper;
+    private ChronicleSync sync;
+    private TextView tvSyncStatus;
     private ListView lvRecords;
     private View emptyRecords;
     private TextView tvStatTotalCommunicants;
@@ -54,10 +57,60 @@ public class ChronicleActivity extends Activity {
         // Keep screen awake while reviewing the chronicle
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
-        dbHelper = new LiturgyDbHelper(this);
+        dbHelper = LiturgyDbHelper.get(this);
+        sync = ChronicleSync.get(this);
         vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
 
         showLayout();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        sync.start(this);
+    }
+
+    @Override
+    protected void onPause() {
+        sync.stop(this);
+        super.onPause();
+    }
+
+    @Override
+    public void onSyncChanged(boolean recordsChanged) {
+        if (recordsChanged) {
+            loadData();
+        } else {
+            updateSyncStatus();
+        }
+    }
+
+    private void updateSyncStatus() {
+        String status = "";
+        switch (sync.getState()) {
+            case OFF:
+                break;
+            case NO_CODE:
+                status = getString(R.string.sync_no_code);
+                break;
+            case SYNCING:
+                status = getString(R.string.sync_running);
+                break;
+            case DONE:
+                status = getString(R.string.sync_done,
+                        new SimpleDateFormat("HH:mm", Locale.US).format(sync.getLastSync()));
+                break;
+            case OFFLINE:
+                int waiting = dbHelper.countUnsentRecords();
+                status = waiting == 0 ? getString(R.string.sync_offline)
+                        : getString(R.string.sync_offline_waiting, waiting);
+                break;
+            case FAILED:
+                status = getString(R.string.sync_failed);
+                break;
+        }
+        tvSyncStatus.setText(status);
+        tvSyncStatus.setVisibility(status.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     /** Loads the sizes for the new orientation, keeping the place in the list and any open dialog. */
@@ -82,6 +135,7 @@ public class ChronicleActivity extends Activity {
 
     private void initViews() {
         lvRecords = findViewById(R.id.lv_records);
+        tvSyncStatus = findViewById(R.id.tv_sync_status);
         emptyRecords = findViewById(R.id.empty_records);
         // The statistics scroll with the list, which leaves room for records on short screens
         lvRecords.addHeaderView(getLayoutInflater().inflate(R.layout.header_chronicle_stats, lvRecords, false), null, false);
@@ -117,6 +171,7 @@ public class ChronicleActivity extends Activity {
             lvRecords.setVisibility(View.VISIBLE);
         }
 
+        updateSyncStatus();
         btnExport.setEnabled(!records.isEmpty());
         btnExport.setAlpha(records.isEmpty() ? 0.4f : 1.0f);
 
@@ -142,6 +197,17 @@ public class ChronicleActivity extends Activity {
             @Override
             public void onClick(View v) {
                 finish();
+            }
+        });
+
+        tvSyncStatus.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (sync.getState() == ChronicleSync.State.NO_CODE) {
+                    openDialog = Dialogs.askForCode(ChronicleActivity.this);
+                } else {
+                    sync.syncNow();
+                }
             }
         });
 
@@ -195,13 +261,15 @@ public class ChronicleActivity extends Activity {
                 : record.getDateFormatted();
 
         openDialog = Dialogs.confirm(this, R.string.dialog_delete_title,
-                getString(R.string.dialog_delete_msg, record.getFeastName(), fullDate, record.getCount()),
+                getString(R.string.dialog_delete_msg, record.getFeastName(), fullDate, record.getCount(),
+                        getString(sync.isConnected() ? R.string.dialog_delete_shared : R.string.dialog_delete_local)),
                 R.string.btn_delete, new Runnable() {
                     @Override
                     public void run() {
                         dbHelper.deleteRecord(record.getId());
                         Toast.makeText(ChronicleActivity.this, R.string.toast_deleted, Toast.LENGTH_SHORT).show();
                         loadData();
+                        sync.syncNow();
                     }
                 });
     }

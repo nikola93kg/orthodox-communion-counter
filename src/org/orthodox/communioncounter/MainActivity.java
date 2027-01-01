@@ -19,6 +19,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import org.orthodox.communioncounter.cloud.ChronicleSync;
 import org.orthodox.communioncounter.db.LiturgyDbHelper;
 import org.orthodox.communioncounter.model.LiturgyRecord;
 
@@ -27,7 +28,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
-public class MainActivity extends Activity {
+public class MainActivity extends Activity implements ChronicleSync.Listener {
 
     private static final String PREFS_NAME = "CommunionCounterPrefs";
     private static final String KEY_COUNT = "saved_count";
@@ -61,7 +62,7 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
-        dbHelper = new LiturgyDbHelper(this);
+        dbHelper = LiturgyDbHelper.get(this);
 
         currentCount = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).getInt(KEY_COUNT, 0);
         showLayout();
@@ -72,6 +73,24 @@ public class MainActivity extends Activity {
         super.onResume();
         // The app may have been left open since yesterday
         updateDateDisplay();
+
+        ChronicleSync sync = ChronicleSync.get(this);
+        sync.start(this);
+        // Never in the middle of counting
+        if (currentCount == 0 && sync.shouldPromptForCode()) {
+            openDialog = Dialogs.askForCode(this);
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        ChronicleSync.get(this).stop(this);
+        super.onPause();
+    }
+
+    @Override
+    public void onSyncChanged(boolean recordsChanged) {
+        // This screen shows nothing from the Chronicle
     }
 
     /** Loads the layout for the new orientation without closing an open dialog. */

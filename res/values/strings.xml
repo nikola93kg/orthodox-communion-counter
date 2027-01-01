@@ -51,7 +51,9 @@
 
     <!-- Chronicle Operations -->
     <string name="dialog_delete_title">Брисање записа</string>
-    <string name="dialog_delete_msg">%1$s\n%2$s\nПричесника: %3$d\n\nЗапис ће бити трајно обрисан.</string>
+    <string name="dialog_delete_msg">%1$s\n%2$s\nПричесника: %3$d\n\n%4$s</string>
+    <string name="dialog_delete_local">Запис ће бити обрисан са овог уређаја.</string>
+    <string name="dialog_delete_shared">Запис ће бити обрисан са свих уређаја.</string>
     <string name="btn_delete">Обриши</string>
     <string name="toast_saved">Запис успешно сачуван у Летопис</string>
     <string name="toast_save_failed">Упис није успео. Број је сачуван, покушајте поново.</string>
@@ -59,4 +61,21 @@
     <string name="toast_exported">Летопис је извезен</string>
     <string name="toast_export_failed">Извоз Летописа није успео</string>
     <string name="toast_deleted">Запис обрисан из Летописа</string>
+
+    <!-- Shared Chronicle -->
+    <string name="code_title">Заједнички Летопис</string>
+    <string name="code_message">Унесите код цркве да бисте видели исти Летопис на свим уређајима. Записи са овог уређаја биће додати у заједнички Летопис.</string>
+    <string name="code_hint">Код цркве</string>
+    <string name="code_later">Касније</string>
+    <string name="code_connect">Повежи</string>
+    <string name="code_connecting">Повезивање…</string>
+    <string name="code_wrong">Код није исправан.</string>
+    <string name="code_offline">Нема интернета. Повежите уређај и покушајте поново.</string>
+    <string name="code_failed">Повезивање није успело. Покушајте касније.</string>
+    <string name="sync_no_code">Летопис је само на овом уређају. Додирните да унесете код цркве.</string>
+    <string name="sync_running">Усклађивање…</string>
+    <string name="sync_done">Заједнички Летопис, усклађен у %1$s</string>
+    <string name="sync_offline">Нема интернета. Приказани су последњи преузети записи.</string>
+    <string name="sync_offline_waiting">Нема интернета. Записа који чекају слање: %1$d</string>
+    <string name="sync_failed">Усклађивање није успело. Додирните за нови покушај.</string>
 </resources>

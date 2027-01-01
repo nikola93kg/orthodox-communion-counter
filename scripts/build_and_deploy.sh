@@ -44,6 +44,8 @@ javac --release 8 -encoding UTF-8 -cp "$PLATFORM" -d build/classes \
     src/org/orthodox/communioncounter/model/LiturgyRecord.java \
     src/org/orthodox/communioncounter/model/ChronicleCsv.java \
     src/org/orthodox/communioncounter/db/LiturgyDbHelper.java \
+    src/org/orthodox/communioncounter/cloud/CloudClient.java \
+    src/org/orthodox/communioncounter/cloud/ChronicleSync.java \
     src/org/orthodox/communioncounter/LiturgyAdapter.java \
     src/org/orthodox/communioncounter/CounterView.java \
     src/org/orthodox/communioncounter/Dialogs.java \
@@ -81,4 +83,7 @@ if adb devices | grep -q "411f811418a560e7.*device"; then
     fi
     echo "=== Launching Communion Counter on tablet ==="
     adb shell am start -n org.orthodox.communioncounter/.MainActivity
+else
+    echo "NOTE: the tablet was not found over USB, so the app was NOT installed." >&2
+    echo "Check 'adb devices', or install it yourself: adb install -r build/CommunionCounter.apk" >&2
 fi

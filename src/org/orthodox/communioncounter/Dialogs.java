@@ -3,10 +3,14 @@ package org.orthodox.communioncounter;
 import android.app.Activity;
 import android.app.Dialog;
 import android.util.DisplayMetrics;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
+
+import org.orthodox.communioncounter.cloud.ChronicleSync;
 
 /** Builds the app's dialogs so that they share one look and fit every screen width. */
 final class Dialogs {
@@ -47,6 +51,48 @@ final class Dialogs {
             }
         });
         dialog.findViewById(R.id.btn_confirm_cancel).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+            }
+        });
+        dialog.show();
+        return dialog;
+    }
+
+    /** Asks for the church code. The dialog closes by itself once the code is accepted. */
+    static Dialog askForCode(final Activity activity) {
+        final Dialog dialog = create(activity, R.layout.dialog_code);
+        final EditText etCode = dialog.findViewById(R.id.et_code);
+        final TextView tvError = dialog.findViewById(R.id.tv_code_error);
+        final Button btnConnect = dialog.findViewById(R.id.btn_code_connect);
+        btnConnect.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String code = etCode.getText().toString().trim();
+                if (TextUtils.isEmpty(code)) return;
+                btnConnect.setEnabled(false);
+                btnConnect.setText(R.string.code_connecting);
+                tvError.setVisibility(View.GONE);
+                ChronicleSync.get(activity).connect(code, new ChronicleSync.ConnectCallback() {
+                    @Override
+                    public void onResult(ChronicleSync.ConnectResult result) {
+                        if (!dialog.isShowing()) return;
+                        if (result == ChronicleSync.ConnectResult.CONNECTED) {
+                            dialog.dismiss();
+                            return;
+                        }
+                        btnConnect.setEnabled(true);
+                        btnConnect.setText(R.string.code_connect);
+                        tvError.setText(result == ChronicleSync.ConnectResult.WRONG_CODE ? R.string.code_wrong
+                                : result == ChronicleSync.ConnectResult.OFFLINE ? R.string.code_offline
+                                : R.string.code_failed);
+                        tvError.setVisibility(View.VISIBLE);
+                    }
+                });
+            }
+        });
+        dialog.findViewById(R.id.btn_code_later).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 dialog.dismiss();

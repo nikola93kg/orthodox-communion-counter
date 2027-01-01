@@ -11,6 +11,8 @@ public class LiturgyRecord {
     private String feastName;
     private int count;
     private String notes;
+    private String cloudId;
+    private boolean deleted;
 
     public LiturgyRecord() {
     }
@@ -88,5 +90,22 @@ public class LiturgyRecord {
 
     public void setNotes(String notes) {
         this.notes = notes;
+    }
+
+    /** The same on every device, unlike the row ID. */
+    public String getCloudId() {
+        return cloudId;
+    }
+
+    public void setCloudId(String cloudId) {
+        this.cloudId = cloudId;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
     }
 }
