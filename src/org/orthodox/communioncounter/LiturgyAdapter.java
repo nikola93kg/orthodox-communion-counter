@@ -5,7 +5,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
-import android.widget.Button;
 import android.widget.TextView;
 
 import org.orthodox.communioncounter.model.LiturgyRecord;
@@ -81,7 +80,7 @@ public class LiturgyAdapter extends BaseAdapter {
         String notes = record.getNotes();
         if (notes != null && !notes.trim().isEmpty()) {
             holder.tvNotes.setVisibility(View.VISIBLE);
-            holder.tvNotes.setText("Белешка: " + notes);
+            holder.tvNotes.setText(notes);
         } else {
             holder.tvNotes.setVisibility(View.GONE);
         }
@@ -115,6 +114,6 @@ public class LiturgyAdapter extends BaseAdapter {
         TextView tvDate;
         TextView tvCount;
         TextView tvNotes;
-        Button btnDelete;
+        View btnDelete;
     }
 }

@@ -45,6 +45,8 @@ javac --release 8 -encoding UTF-8 -cp "$PLATFORM" -d build/classes \
     src/org/orthodox/communioncounter/model/ChronicleCsv.java \
     src/org/orthodox/communioncounter/db/LiturgyDbHelper.java \
     src/org/orthodox/communioncounter/LiturgyAdapter.java \
+    src/org/orthodox/communioncounter/CounterView.java \
+    src/org/orthodox/communioncounter/Dialogs.java \
     src/org/orthodox/communioncounter/MainActivity.java \
     src/org/orthodox/communioncounter/ChronicleActivity.java
 
