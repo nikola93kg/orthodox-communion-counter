@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Firebase project for the shared Chronicle. These two values are public identifiers, not
+         secrets. While they are empty, the app keeps the Chronicle on the device only. -->
+    <string name="firebase_project_id" translatable="false"></string>
+    <string name="firebase_api_key" translatable="false"></string>
+</resources>

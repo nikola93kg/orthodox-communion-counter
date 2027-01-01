@@ -53,6 +53,26 @@
             android:text="@string/action_export" />
     </LinearLayout>
 
+    <!-- Hidden when the app is built without a shared Chronicle -->
+    <TextView
+        android:id="@+id/tv_sync_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/chronicle_side"
+        android:layout_marginRight="@dimen/chronicle_side"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/btn_secondary"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:paddingLeft="14dp"
+        android:paddingTop="8dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="8dp"
+        android:soundEffectsEnabled="false"
+        android:textColor="@color/parchment"
+        android:textSize="@dimen/text_small"
+        android:visibility="gone" />
+
     <ListView
         android:id="@+id/lv_records"
         android:layout_width="match_parent"

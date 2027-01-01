@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Nobody can delete for good: the app only marks a record as deleted
+    match /liturgies/{id} {
+      allow read, create, update: if request.auth != null
+        && request.auth.token.email == 'letopis@example.com';
+    }
+  }
+}
