@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Burgundy surfaces, from the screen background up to raised controls -->
-    <color name="liturgical_burgundy">#1C0609</color>
-    <color name="surface">#2D0B11</color>
-    <color name="surface_raised">#451520</color>
-    <color name="surface_selected">#6B1D2B</color>
-    <color name="outline">#6E3A3C</color>
+    <color name="liturgical_burgundy">#4A1521</color>
+    <color name="surface">#602131</color>
+    <color name="surface_raised">#7F3045</color>
+    <color name="surface_selected">#A53B52</color>
+    <color name="outline">#A8666E</color>
 
     <!-- Byzantine gold: the count, titles and the main action only -->
     <color name="gold_primary">#D4AF37</color>
@@ -13,15 +13,17 @@
     <color name="gold_top">#EBCF78</color>
     <color name="gold_bottom">#CDA434</color>
 
+    <color name="text_on_gold">#2A080C</color>
+
     <!-- Parchment text -->
     <color name="parchment">#FDFBF7</color>
-    <color name="parchment_muted">#D3C6B8</color>
-    <color name="parchment_dim">#A89A8D</color>
+    <color name="parchment_muted">#E2D6C9</color>
+    <color name="parchment_dim">#BDAEA2</color>
 
     <!-- Destructive actions -->
-    <color name="red_crimson">#A3262E</color>
+    <color name="red_crimson">#BC303A</color>
 
     <!-- Touch feedback -->
     <color name="ripple_light">#40F3E5AB</color>
-    <color name="ripple_dark">#401C0609</color>
+    <color name="ripple_dark">#402A080C</color>
 </resources>

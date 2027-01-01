@@ -129,6 +129,7 @@ public class ChronicleActivity extends Activity implements ChronicleSync.Listene
         setContentView(R.layout.activity_chronicle);
         adapter = null;
         initViews();
+        Fonts.apply(findViewById(android.R.id.content));
         loadData();
         setupListeners();
     }
@@ -138,7 +139,9 @@ public class ChronicleActivity extends Activity implements ChronicleSync.Listene
         tvSyncStatus = findViewById(R.id.tv_sync_status);
         emptyRecords = findViewById(R.id.empty_records);
         // The statistics scroll with the list, which leaves room for records on short screens
-        lvRecords.addHeaderView(getLayoutInflater().inflate(R.layout.header_chronicle_stats, lvRecords, false), null, false);
+        View stats = getLayoutInflater().inflate(R.layout.header_chronicle_stats, lvRecords, false);
+        Fonts.apply(stats);
+        lvRecords.addHeaderView(stats, null, false);
         tvStatTotalCommunicants = findViewById(R.id.tv_stat_total_communicants);
         tvStatTotalLiturgies = findViewById(R.id.tv_stat_total_liturgies);
         tvStatAverage = findViewById(R.id.tv_stat_average);

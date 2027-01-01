@@ -105,6 +105,7 @@ public class MainActivity extends Activity implements ChronicleSync.Listener {
 
     private void showLayout() {
         setContentView(R.layout.activity_main);
+        Fonts.apply(findViewById(android.R.id.content));
         initViews();
         updateCounterDisplay();
         updateDateDisplay();

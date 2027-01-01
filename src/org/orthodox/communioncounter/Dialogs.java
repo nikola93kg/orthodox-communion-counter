@@ -23,6 +23,7 @@ final class Dialogs {
     static Dialog create(Activity activity, int layout) {
         Dialog dialog = new Dialog(activity, R.style.LiturgicalDialogTheme);
         dialog.setContentView(layout);
+        Fonts.apply(dialog.findViewById(android.R.id.content));
         dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         fitWidth(dialog);

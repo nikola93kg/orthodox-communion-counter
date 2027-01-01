@@ -1,6 +1,7 @@
 package org.orthodox.communioncounter;
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -12,7 +13,8 @@ import android.util.AttributeSet;
 import android.view.View;
 
 /**
- * The large tap panel: an arched frame, like an icon niche, with the church behind the count.
+ * The large tap panel, with the church behind the count. In portrait the panel is arched like an icon
+ * niche; in landscape it is a plain rounded rectangle, so that it fills the screen.
  * Everything is sized from the view's own bounds, so it fits any phone or tablet.
  */
 public class CounterView extends View {
@@ -30,6 +32,7 @@ public class CounterView extends View {
     private final float sp;
     private final int gold;
     private final int muted;
+    private final int background;
 
     private int count;
 
@@ -39,6 +42,7 @@ public class CounterView extends View {
         sp = getResources().getDisplayMetrics().scaledDensity;
         gold = getResources().getColor(R.color.gold_primary);
         muted = getResources().getColor(R.color.parchment_muted);
+        background = getResources().getColor(R.color.liturgical_burgundy);
 
         BitmapFactory.Options options = new BitmapFactory.Options();
         options.inScaled = false;
@@ -48,6 +52,7 @@ public class CounterView extends View {
         countPaint.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
         countPaint.setTextAlign(Paint.Align.CENTER);
         countPaint.setColor(getResources().getColor(R.color.gold_bright));
+        labelPaint.setTypeface(Fonts.regular(context));
         labelPaint.setTextAlign(Paint.Align.CENTER);
         setCount(0);
     }
@@ -66,19 +71,20 @@ public class CounterView extends View {
 
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
-        buildArch(frame, w, h, dp);
-        buildArch(innerFrame, w, h, 7 * dp);
+        buildFrame(frame, w, h, dp);
+        buildFrame(innerFrame, w, h, 7 * dp);
 
-        // Cover the panel with the picture, keeping its proportions
-        float scale = Math.max((float) w / church.getWidth(), (float) h / church.getHeight());
+        // Show the full height of the church. The picture's sides fade into the panel color.
+        float scale = (float) h / church.getHeight();
         float halfW = church.getWidth() * scale / 2;
         float halfH = church.getHeight() * scale / 2;
         imageBounds.set(w / 2f - halfW, h / 2f - halfH, w / 2f + halfW, h / 2f + halfH);
     }
 
-    private void buildArch(Path path, int w, int h, float inset) {
-        float top = Math.min(w / 2f, h * 0.42f) - inset;
+    private void buildFrame(Path path, int w, int h, float inset) {
         float bottom = Math.max(24 * dp - inset, 0);
+        boolean wide = getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+        float top = wide ? bottom : Math.min(w / 2f, h * 0.42f) - inset;
         path.reset();
         path.addRoundRect(new RectF(inset, inset, w - inset, h - inset),
                 new float[]{top, top, top, top, bottom, bottom, bottom, bottom}, Path.Direction.CW);
@@ -91,6 +97,8 @@ public class CounterView extends View {
 
         canvas.save();
         canvas.clipPath(frame);
+        fillPaint.setColor(background);
+        canvas.drawPaint(fillPaint);
         canvas.drawBitmap(church, null, imageBounds, imagePaint);
         if (isPressed()) {
             fillPaint.setColor(0x1FF3E5AB);

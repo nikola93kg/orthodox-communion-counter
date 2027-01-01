@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_margin"
+    android:keepScreenOn="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginRight="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/church_title" />
+
+            <TextView
+                android:id="@+id/tv_current_date"
+                style="@style/Subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_open_chronicle"
+            style="@style/SecondaryButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableLeft="@drawable/ic_book"
+            android:drawablePadding="8dp"
+            android:text="@string/action_chronicle" />
+    </LinearLayout>
+
+    <!-- The whole panel counts a tap (+1) -->
+    <org.orthodox.communioncounter.CounterView
+        android:id="@+id/tap_counter_area"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:soundEffectsEnabled="false" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_undo"
+            style="@style/SecondaryButton"
+            android:layout_width="160dp"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/undo_description"
+            android:fontFamily="serif"
+            android:tag="number"
+            android:text="@string/btn_undo"
+            android:textSize="28sp" />
+
+        <Button
+            android:id="@+id/btn_finish_save"
+            style="@style/PrimaryButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:layout_weight="1"
+            android:text="@string/btn_finish_save" />
+
+        <Button
+            android:id="@+id/btn_reset"
+            style="@style/SecondaryButton"
+            android:layout_width="160dp"
+            android:layout_height="match_parent"
+            android:text="@string/btn_reset"
+            android:textColor="@color/parchment_muted" />
+    </LinearLayout>
+</LinearLayout>
