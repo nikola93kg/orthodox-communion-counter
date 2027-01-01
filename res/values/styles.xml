@@ -65,7 +65,7 @@
     </style>
     <style name="PrimaryButton" parent="SecondaryButton">
         <item name="android:background">@drawable/btn_primary</item>
-        <item name="android:textColor">@color/text_on_gold</item>
+        <item name="android:textColor">@color/liturgical_burgundy</item>
         <item name="android:textSize">@dimen/text_primary_button</item>
         <item name="android:textStyle">bold</item>
         <item name="android:minHeight">@dimen/primary_button_height</item>

@@ -2,7 +2,7 @@
 """
 prepare_assets.py
 Prepares liturgical visual assets for the Orthodox Communion Counter app:
-1. Church watermark background (1280x800) with deep burgundy tint and ~22% opacity.
+1. Church watermark background (1280x800) with deep burgundy tint and ~15% opacity.
 2. High-quality liturgical app icon (Orthodox cross ☦ with church silhouette and gold circular rim)
    for all standard Android mipmap buckets.
 """
@@ -18,7 +18,7 @@ RES_DIR = os.path.join(APP_DIR, "res")
 INPUT_CHURCH_IMAGE = "/Users/apple/.gemini/antigravity/brain/6f0c231a-6026-4265-9ef2-4a2bcb8e9a27/.user_uploaded/media_1792852628556_196e6788.webp"
 FALLBACK_INPUT = os.path.join(APP_DIR, "church_source.webp")
 
-BG_BURGUNDY = (74, 21, 33)        # #4A1521
+BG_BURGUNDY = (28, 6, 9)          # #1C0609
 BURGUNDY_DARK = (42, 8, 12)       # #2A080C
 BURGUNDY_WINE = (56, 11, 18)      # #380B12
 GOLD_PRIMARY = (212, 175, 55)     # #D4AF37
@@ -37,7 +37,7 @@ def generate_church_watermark():
     """
     Generates apps/communion-counter/res/drawable/bg_church_watermark.png
     Dimensions: 1280x800 (landscape tablet standard)
-    Blends darkened monochrome church with soft edge fade at ~22% opacity over #4A1521.
+    Blends darkened monochrome church with soft edge fade at ~15% opacity over #1C0609.
     """
     canvas_w, canvas_h = 1280, 800
     base = Image.new("RGBA", (canvas_w, canvas_h), (*BG_BURGUNDY, 255))
@@ -58,7 +58,7 @@ def generate_church_watermark():
     gray = ImageEnhance.Sharpness(gray).enhance(1.2)
 
     # Colorize grayscale into liturgical warm golden/burgundy monochrome
-    # Black maps to #4A1521, White maps to warm gold #D4AF37
+    # Black maps to #1C0609, White maps to warm gold #D4AF37
     tinted = ImageOps.colorize(gray, black=BG_BURGUNDY, white=GOLD_BRIGHT)
 
     # Create mask with smooth vignette (fade out towards edges)
@@ -72,8 +72,8 @@ def generate_church_watermark():
     )
     mask = mask.filter(ImageFilter.GaussianBlur(radius=35))
 
-    # Scale overall opacity to ~22% (255 * 0.22 ~= 56)
-    opacity_factor = 0.22
+    # Scale overall opacity to ~15% (255 * 0.15 ~= 38)
+    opacity_factor = 0.15
     mask = mask.point(lambda p: int(p * opacity_factor))
 
     # Paste church centered on the 1280x800 background
