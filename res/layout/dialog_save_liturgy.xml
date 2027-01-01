@@ -1,208 +1,185 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/liturgical_wine_dark">
+    android:orientation="vertical"
+    android:padding="20dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-        <!-- Title -->
-        <TextView
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dialog_save_title"
+                android:textSize="@dimen/text_heading" />
+
+            <TextView
+                android:id="@+id/tv_dialog_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/parchment_muted"
+                android:textSize="@dimen/text_small" />
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/dialog_save_title"
-            android:textColor="@color/gold_bright"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1.5dp"
-            android:background="@color/gold_border"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="16dp" />
-
-        <!-- Count Highlight Box -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/border_gold"
-            android:orientation="horizontal"
-            android:padding="16dp"
-            android:gravity="center_vertical">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tv_dialog_date"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Недеља, 24.10.2026."
-                    android:textColor="@color/parchment_muted"
-                    android:textSize="15sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/communicants_label"
-                    android:textColor="@color/gold_bright"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="2dp" />
-            </LinearLayout>
+            android:layout_marginLeft="12dp"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tv_dialog_count"
+                style="@style/StatValue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="0"
-                android:textColor="@color/gold_bright"
-                android:textSize="48sp"
-                android:textStyle="bold"
-                android:layout_marginLeft="16dp" />
-        </LinearLayout>
+                android:layout_gravity="center_horizontal"
+                android:includeFontPadding="false"
+                android:textSize="@dimen/text_dialog_count" />
 
-        <!-- Quick Presets -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/label_quick_presets"
-            android:textColor="@color/gold_bright"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="8dp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/btn_preset_sunday"
-                android:layout_width="0dp"
-                android:layout_height="42dp"
-                android:layout_weight="1"
-                android:layout_marginRight="6dp"
-                android:background="@drawable/btn_undo"
-                android:text="Недељна"
-                android:textColor="@color/parchment"
-                android:textSize="13sp" />
-
-            <Button
-                android:id="@+id/btn_preset_feast"
-                android:layout_width="0dp"
-                android:layout_height="42dp"
-                android:layout_weight="1"
-                android:layout_marginRight="6dp"
-                android:background="@drawable/btn_undo"
-                android:text="Празнична"
-                android:textColor="@color/parchment"
-                android:textSize="13sp" />
-
-            <Button
-                android:id="@+id/btn_preset_slava"
-                android:layout_width="0dp"
-                android:layout_height="42dp"
-                android:layout_weight="1"
-                android:layout_marginRight="6dp"
-                android:background="@drawable/btn_undo"
-                android:text="Св. Тројица"
-                android:textColor="@color/gold_bright"
-                android:textSize="13sp" />
-
-            <Button
-                android:id="@+id/btn_preset_presanctified"
-                android:layout_width="0dp"
-                android:layout_height="42dp"
-                android:layout_weight="1"
-                android:background="@drawable/btn_undo"
-                android:text="Пређеосвећена"
-                android:textColor="@color/parchment"
-                android:textSize="13sp" />
-        </LinearLayout>
-
-        <!-- Feast Title Input -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/label_feast"
-            android:textColor="@color/parchment_muted"
-            android:textSize="14sp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="4dp" />
-
-        <EditText
-            android:id="@+id/et_feast_name"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:background="@drawable/border_gold"
-            android:textColor="@color/parchment"
-            android:textColorHint="@color/parchment_dim"
-            android:hint="Унесите или изаберите назив"
-            android:padding="12dp"
-            android:textSize="16sp" />
-
-        <!-- Celebrant / Notes Input -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/label_notes"
-            android:textColor="@color/parchment_muted"
-            android:textSize="14sp"
-            android:layout_marginTop="14dp"
-            android:layout_marginBottom="4dp" />
-
-        <EditText
-            android:id="@+id/et_notes"
-            android:layout_width="match_parent"
-            android:layout_height="72dp"
-            android:background="@drawable/border_gold"
-            android:textColor="@color/parchment"
-            android:textColorHint="@color/parchment_dim"
-            android:hint="@string/label_hint_notes"
-            android:gravity="top|left"
-            android:padding="12dp"
-            android:textSize="15sp" />
-
-        <!-- Dialog Buttons -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="24dp"
-            android:gravity="right">
-
-            <Button
-                android:id="@+id/btn_cancel_entry"
+            <TextView
+                style="@style/StatLabel"
                 android:layout_width="wrap_content"
-                android:layout_height="50dp"
-                android:minWidth="100dp"
-                android:background="@drawable/btn_undo"
-                android:text="@string/btn_cancel"
-                android:textColor="@color/parchment_dim"
-                android:textSize="16sp"
-                android:layout_marginRight="12dp" />
-
-            <Button
-                android:id="@+id/btn_save_entry"
-                android:layout_width="wrap_content"
-                android:layout_height="50dp"
-                android:minWidth="180dp"
-                android:background="@drawable/btn_gold"
-                android:text="@string/btn_save"
-                android:textColor="@color/liturgical_burgundy"
-                android:textSize="17sp"
-                android:textStyle="bold" />
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="@string/communicants_label" />
         </LinearLayout>
-
     </LinearLayout>
-</ScrollView>
+
+    <!-- The form scrolls; the buttons below stay in view above the keyboard -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:requiresFadingEdge="vertical"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_quick_presets" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_preset_sunday"
+                    style="@style/Chip"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginRight="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/chip_sunday" />
+
+                <Button
+                    android:id="@+id/btn_preset_feast"
+                    style="@style/Chip"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/chip_feast" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_preset_slava"
+                    style="@style/Chip"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginRight="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/chip_slava" />
+
+                <Button
+                    android:id="@+id/btn_preset_presanctified"
+                    style="@style/Chip"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/chip_presanctified" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:labelFor="@+id/et_feast_name"
+                android:text="@string/label_feast" />
+
+            <EditText
+                android:id="@id/et_feast_name"
+                style="@style/Field"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/label_hint_feast"
+                android:imeOptions="actionNext"
+                android:inputType="textCapSentences" />
+
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:labelFor="@+id/et_notes"
+                android:text="@string/label_notes" />
+
+            <EditText
+                android:id="@id/et_notes"
+                style="@style/Field"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/label_hint_notes"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLines="4" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_cancel_entry"
+            style="@style/DialogButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2"
+            android:layout_marginRight="10dp"
+            android:text="@string/btn_cancel"
+            android:textColor="@color/parchment_muted" />
+
+        <Button
+            android:id="@+id/btn_save_entry"
+            style="@style/DialogPrimaryButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="3"
+            android:text="@string/btn_save" />
+    </LinearLayout>
+</LinearLayout>

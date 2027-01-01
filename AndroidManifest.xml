@@ -23,7 +23,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
             android:label="@string/app_name"
             android:screenOrientation="unspecified">
             <intent-filter>
@@ -35,7 +35,7 @@
         <activity
             android:name=".ChronicleActivity"
             android:exported="false"
-            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
             android:label="@string/chronicle_title"
             android:parentActivityName=".MainActivity" />
 

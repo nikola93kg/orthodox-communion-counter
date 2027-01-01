@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_margin">28dp</dimen>
+    <dimen name="rail_width">320dp</dimen>
+    <dimen name="button_height">64dp</dimen>
+    <dimen name="primary_button_height">76dp</dimen>
+    <dimen name="text_title">26sp</dimen>
+    <dimen name="text_subtitle">17sp</dimen>
+    <dimen name="text_button">18sp</dimen>
+    <dimen name="text_primary_button">22sp</dimen>
+    <dimen name="chronicle_side">28dp</dimen>
+    <dimen name="text_heading">26sp</dimen>
+    <dimen name="text_body">20sp</dimen>
+    <dimen name="text_small">17sp</dimen>
+    <dimen name="text_label">16sp</dimen>
+    <dimen name="text_chip">17sp</dimen>
+    <dimen name="text_stat">38sp</dimen>
+    <dimen name="text_dialog_count">52sp</dimen>
+    <dimen name="record_count_width">112dp</dimen>
+    <dimen name="dialog_width">620dp</dimen>
+</resources>

@@ -1,26 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Liturgical Theme for Main and Chronicle Activities -->
     <style name="LiturgicalTheme" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/liturgical_burgundy</item>
-        <item name="android:colorPrimary">@color/liturgical_wine_dark</item>
+        <item name="android:colorPrimary">@color/surface</item>
         <item name="android:colorPrimaryDark">@color/liturgical_burgundy</item>
         <item name="android:colorAccent">@color/gold_primary</item>
         <item name="android:textColorPrimary">@color/parchment</item>
-        <item name="android:textColorSecondary">@color/gold_bright</item>
+        <item name="android:textColorSecondary">@color/parchment_muted</item>
         <item name="android:navigationBarColor">@color/liturgical_burgundy</item>
         <item name="android:statusBarColor">@color/liturgical_burgundy</item>
-        <item name="android:alertDialogTheme">@style/LiturgicalDialogTheme</item>
     </style>
 
-    <!-- Dialog Theme for Liturgical Chronicle Entry & Confirmations -->
     <style name="LiturgicalDialogTheme" parent="android:Theme.Material.Dialog">
-        <item name="android:windowBackground">@color/liturgical_wine_dark</item>
-        <item name="android:colorPrimary">@color/liturgical_wine_dark</item>
-        <item name="android:colorPrimaryDark">@color/liturgical_burgundy</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
         <item name="android:colorAccent">@color/gold_primary</item>
         <item name="android:textColorPrimary">@color/parchment</item>
-        <item name="android:textColorSecondary">@color/gold_bright</item>
+        <item name="android:textColorSecondary">@color/parchment_muted</item>
+    </style>
+
+    <!-- Text -->
+    <style name="Title">
+        <item name="android:textColor">@color/gold_bright</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Subtitle">
+        <item name="android:textColor">@color/parchment_muted</item>
+        <item name="android:textSize">@dimen/text_subtitle</item>
+    </style>
+    <style name="FieldLabel">
+        <item name="android:textColor">@color/parchment_muted</item>
+        <item name="android:textSize">@dimen/text_small</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+    <style name="StatValue">
+        <item name="android:textColor">@color/gold_bright</item>
+        <item name="android:textSize">@dimen/text_stat</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="StatLabel">
+        <item name="android:textColor">@color/parchment_muted</item>
+        <item name="android:textSize">@dimen/text_label</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <!-- Buttons. Touch sounds are off so that nothing is heard during the service. -->
+    <style name="SecondaryButton" parent="android:Widget.Material.Button">
+        <item name="android:background">@drawable/btn_secondary</item>
+        <item name="android:textColor">@color/gold_bright</item>
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingLeft">14dp</item>
+        <item name="android:paddingRight">14dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:soundEffectsEnabled">false</item>
+    </style>
+    <style name="PrimaryButton" parent="SecondaryButton">
+        <item name="android:background">@drawable/btn_primary</item>
+        <item name="android:textColor">@color/liturgical_burgundy</item>
+        <item name="android:textSize">@dimen/text_primary_button</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">@dimen/primary_button_height</item>
+    </style>
+    <style name="DialogButton" parent="SecondaryButton">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+    </style>
+    <style name="DialogPrimaryButton" parent="PrimaryButton">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+    </style>
+    <style name="Chip" parent="SecondaryButton">
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textSize">@dimen/text_chip</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingLeft">4dp</item>
+        <item name="android:paddingRight">4dp</item>
+    </style>
+    <style name="IconButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:background">@drawable/btn_icon</item>
+        <item name="android:soundEffectsEnabled">false</item>
+    </style>
+    <style name="Field">
+        <item name="android:background">@drawable/bg_field</item>
         <item name="android:textColor">@color/parchment</item>
+        <item name="android:textColorHint">@color/parchment_dim</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:padding">14dp</item>
     </style>
 </resources>

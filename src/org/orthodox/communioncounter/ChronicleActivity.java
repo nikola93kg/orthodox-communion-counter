@@ -1,11 +1,11 @@
 package org.orthodox.communioncounter;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -14,7 +14,6 @@ import android.os.Vibrator;
 import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
-import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -38,14 +37,15 @@ public class ChronicleActivity extends Activity {
 
     private LiturgyDbHelper dbHelper;
     private ListView lvRecords;
-    private TextView tvEmptyRecords;
+    private View emptyRecords;
     private TextView tvStatTotalCommunicants;
     private TextView tvStatTotalLiturgies;
     private TextView tvStatAverage;
-    private Button btnBackToCounter;
+    private View btnBackToCounter;
     private Button btnExport;
     private LiturgyAdapter adapter;
     private Vibrator vibrator;
+    private Dialog openDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,11 +54,27 @@ public class ChronicleActivity extends Activity {
         // Keep screen awake while reviewing the chronicle
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
-        setContentView(R.layout.activity_chronicle);
-
         dbHelper = new LiturgyDbHelper(this);
         vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
 
+        showLayout();
+    }
+
+    /** Loads the sizes for the new orientation, keeping the place in the list and any open dialog. */
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        int position = lvRecords.getFirstVisiblePosition();
+        showLayout();
+        lvRecords.setSelection(position);
+        if (openDialog != null && openDialog.isShowing()) {
+            Dialogs.fitWidth(openDialog);
+        }
+    }
+
+    private void showLayout() {
+        setContentView(R.layout.activity_chronicle);
+        adapter = null;
         initViews();
         loadData();
         setupListeners();
@@ -66,7 +82,9 @@ public class ChronicleActivity extends Activity {
 
     private void initViews() {
         lvRecords = findViewById(R.id.lv_records);
-        tvEmptyRecords = findViewById(R.id.tv_empty_records);
+        emptyRecords = findViewById(R.id.empty_records);
+        // The statistics scroll with the list, which leaves room for records on short screens
+        lvRecords.addHeaderView(getLayoutInflater().inflate(R.layout.header_chronicle_stats, lvRecords, false), null, false);
         tvStatTotalCommunicants = findViewById(R.id.tv_stat_total_communicants);
         tvStatTotalLiturgies = findViewById(R.id.tv_stat_total_liturgies);
         tvStatAverage = findViewById(R.id.tv_stat_average);
@@ -92,10 +110,10 @@ public class ChronicleActivity extends Activity {
         }
 
         if (records.isEmpty()) {
-            tvEmptyRecords.setVisibility(View.VISIBLE);
+            emptyRecords.setVisibility(View.VISIBLE);
             lvRecords.setVisibility(View.GONE);
         } else {
-            tvEmptyRecords.setVisibility(View.GONE);
+            emptyRecords.setVisibility(View.GONE);
             lvRecords.setVisibility(View.VISIBLE);
         }
 
@@ -131,17 +149,6 @@ public class ChronicleActivity extends Activity {
             @Override
             public void onClick(View v) {
                 chooseExportFile();
-            }
-        });
-
-        // Backup long click on ListView
-        lvRecords.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
-            @Override
-            public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-                final LiturgyRecord record = adapter.getItem(position);
-                triggerHapticFeedback(45);
-                showDeleteDialog(record);
-                return true;
             }
         });
     }
@@ -187,30 +194,15 @@ public class ChronicleActivity extends Activity {
                 ? record.getDayName() + ", " + record.getDateFormatted()
                 : record.getDateFormatted();
 
-        AlertDialog dialog = new AlertDialog.Builder(this, R.style.LiturgicalDialogTheme)
-                .setTitle("🗑️ " + getString(R.string.dialog_delete_title))
-                .setMessage("Да ли сте сигурни да желите да обришете овај запис из Летописа?\n\n" +
-                        "• Служба: " + record.getFeastName() + "\n" +
-                        "• Датум: " + fullDate + "\n" +
-                        "• Причешћено: " + record.getCount() + " верника")
-                .setPositiveButton(R.string.btn_delete, new DialogInterface.OnClickListener() {
+        openDialog = Dialogs.confirm(this, R.string.dialog_delete_title,
+                getString(R.string.dialog_delete_msg, record.getFeastName(), fullDate, record.getCount()),
+                R.string.btn_delete, new Runnable() {
                     @Override
-                    public void onClick(DialogInterface d, int which) {
+                    public void run() {
                         dbHelper.deleteRecord(record.getId());
                         Toast.makeText(ChronicleActivity.this, R.string.toast_deleted, Toast.LENGTH_SHORT).show();
                         loadData();
                     }
-                })
-                .setNegativeButton(R.string.btn_cancel, null)
-                .create();
-
-        dialog.show();
-
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-            int dialogWidth = (int) (getResources().getDisplayMetrics().widthPixels * 0.55);
-            if (dialogWidth < 500) dialogWidth = WindowManager.LayoutParams.MATCH_PARENT;
-            dialog.getWindow().setLayout(dialogWidth, WindowManager.LayoutParams.WRAP_CONTENT);
-        }
+                });
     }
 }

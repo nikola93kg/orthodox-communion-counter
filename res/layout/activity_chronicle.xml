@@ -2,195 +2,94 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@drawable/bg_church_watermark">
+    android:orientation="vertical">
 
-    <!-- Header with Back Button -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingLeft="20dp"
-        android:paddingTop="20dp"
-        android:paddingRight="20dp"
-        android:paddingBottom="16dp"
-        android:gravity="center_vertical">
+        android:paddingLeft="8dp"
+        android:paddingTop="12dp"
+        android:paddingRight="@dimen/screen_margin"
+        android:paddingBottom="12dp">
 
-        <Button
+        <ImageButton
             android:id="@+id/btn_back_to_counter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/border_gold"
-            android:text="@string/action_back"
-            android:textColor="@color/gold_bright"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            android:paddingLeft="18dp"
-            android:paddingTop="10dp"
-            android:paddingRight="18dp"
-            android:paddingBottom="10dp" />
+            style="@style/IconButton"
+            android:contentDescription="@string/action_back"
+            android:src="@drawable/ic_back" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginLeft="4dp"
+            android:layout_marginRight="12dp"
             android:layout_weight="1"
-            android:layout_marginLeft="20dp"
             android:orientation="vertical">
 
             <TextView
+                style="@style/Title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/chronicle_title"
-                android:textColor="@color/gold_bright"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:text="@string/chronicle_heading" />
 
             <TextView
+                style="@style/Subtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/church_title"
-                android:textColor="@color/parchment_muted"
-                android:textSize="15sp" />
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:text="@string/church_title" />
         </LinearLayout>
 
         <Button
             android:id="@+id/btn_export"
+            style="@style/SecondaryButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/border_gold"
-            android:text="@string/action_export"
-            android:textColor="@color/gold_bright"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            android:paddingLeft="18dp"
-            android:paddingTop="10dp"
-            android:paddingRight="18dp"
-            android:paddingBottom="10dp" />
+            android:drawableLeft="@drawable/ic_export"
+            android:drawablePadding="8dp"
+            android:text="@string/action_export" />
     </LinearLayout>
 
-    <!-- Summary Statistics Banner -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="20dp"
-        android:layout_marginBottom="16dp"
-        android:background="@drawable/border_gold"
-        android:padding="16dp">
-
-        <!-- Stat 1: Total Communicants -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tv_stat_total_communicants"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0"
-                android:textColor="@color/gold_bright"
-                android:textSize="30sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/stats_total_communicants"
-                android:textColor="@color/parchment_muted"
-                android:textSize="13sp" />
-        </LinearLayout>
-
-        <View
-            android:layout_width="1dp"
-            android:layout_height="match_parent"
-            android:background="@color/gold_border" />
-
-        <!-- Stat 2: Total Liturgies -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tv_stat_total_liturgies"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0"
-                android:textColor="@color/gold_bright"
-                android:textSize="30sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/stats_total_liturgies"
-                android:textColor="@color/parchment_muted"
-                android:textSize="13sp" />
-        </LinearLayout>
-
-        <View
-            android:layout_width="1dp"
-            android:layout_height="match_parent"
-            android:background="@color/gold_border" />
-
-        <!-- Stat 3: Average -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tv_stat_average"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0.0"
-                android:textColor="@color/gold_bright"
-                android:textSize="30sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/stats_average"
-                android:textColor="@color/parchment_muted"
-                android:textSize="13sp" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <!-- Records List -->
-    <FrameLayout
+    <ListView
+        android:id="@+id/lv_records"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="20dp"
-        android:layout_marginBottom="16dp">
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="10dp"
+        android:headerDividersEnabled="false"
+        android:listSelector="@android:color/transparent"
+        android:paddingLeft="@dimen/chronicle_side"
+        android:paddingRight="@dimen/chronicle_side"
+        android:paddingBottom="24dp"
+        android:scrollbarStyle="outsideOverlay" />
 
-        <ListView
-            android:id="@+id/lv_records"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:divider="@null"
-            android:dividerHeight="0dp"
-            android:scrollbars="vertical" />
+    <!-- Shown instead of the list while there are no records -->
+    <LinearLayout
+        android:id="@+id/empty_records"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
 
-        <!-- Empty State Message -->
         <TextView
-            android:id="@+id/tv_empty_records"
+            style="@style/Title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="@string/empty_chronicle"
-            android:textColor="@color/parchment_dim"
-            android:textSize="18sp"
-            android:visibility="gone" />
-    </FrameLayout>
+            android:gravity="center"
+            android:text="@string/empty_chronicle" />
 
+        <TextView
+            style="@style/Subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="@string/empty_chronicle_hint" />
+    </LinearLayout>
 </LinearLayout>
