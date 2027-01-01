@@ -273,7 +273,11 @@ public class MainActivity extends Activity {
                         notes
                 );
 
-                dbHelper.insertRecord(record);
+                if (dbHelper.insertRecord(record) == -1) {
+                    // Keep the count and the dialog so the user can try again
+                    Toast.makeText(MainActivity.this, R.string.toast_save_failed, Toast.LENGTH_LONG).show();
+                    return;
+                }
                 Toast.makeText(MainActivity.this, R.string.toast_saved, Toast.LENGTH_SHORT).show();
 
                 // Reset counter for next service

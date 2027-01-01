@@ -4,7 +4,9 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.util.Log;
 
 import org.orthodox.communioncounter.model.LiturgyRecord;
 
@@ -50,9 +52,8 @@ public class LiturgyDbHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Future migrations can be handled cleanly here
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_LITURGIES);
-        onCreate(db);
+        // Never drop the table: it holds the church's only copy of the Chronicle.
+        // When DATABASE_VERSION is raised, add an ALTER TABLE step here for each version.
     }
 
     /**
@@ -60,7 +61,6 @@ public class LiturgyDbHelper extends SQLiteOpenHelper {
      * @return the row ID of the newly inserted row, or -1 on error
      */
     public long insertRecord(LiturgyRecord record) {
-        SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put(COLUMN_TIMESTAMP, record.getTimestamp());
         values.put(COLUMN_DATE_FORMATTED, record.getDateFormatted());
@@ -69,7 +69,13 @@ public class LiturgyDbHelper extends SQLiteOpenHelper {
         values.put(COLUMN_COUNT, record.getCount());
         values.put(COLUMN_NOTES, record.getNotes());
 
-        return db.insert(TABLE_LITURGIES, null, values);
+        try {
+            return getWritableDatabase().insert(TABLE_LITURGIES, null, values);
+        } catch (SQLiteException e) {
+            // The database could not be opened for writing, e.g. the storage is full
+            Log.e("LiturgyDbHelper", "Could not save the record", e);
+            return -1;
+        }
     }
 
     /**

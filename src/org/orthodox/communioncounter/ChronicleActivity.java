@@ -2,12 +2,16 @@ package org.orthodox.communioncounter;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.AdapterView;
@@ -17,12 +21,20 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import org.orthodox.communioncounter.db.LiturgyDbHelper;
+import org.orthodox.communioncounter.model.ChronicleCsv;
 import org.orthodox.communioncounter.model.LiturgyRecord;
 
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
 public class ChronicleActivity extends Activity {
+
+    private static final int REQUEST_EXPORT = 1;
 
     private LiturgyDbHelper dbHelper;
     private ListView lvRecords;
@@ -31,6 +43,7 @@ public class ChronicleActivity extends Activity {
     private TextView tvStatTotalLiturgies;
     private TextView tvStatAverage;
     private Button btnBackToCounter;
+    private Button btnExport;
     private LiturgyAdapter adapter;
     private Vibrator vibrator;
 
@@ -58,6 +71,7 @@ public class ChronicleActivity extends Activity {
         tvStatTotalLiturgies = findViewById(R.id.tv_stat_total_liturgies);
         tvStatAverage = findViewById(R.id.tv_stat_average);
         btnBackToCounter = findViewById(R.id.btn_back_to_counter);
+        btnExport = findViewById(R.id.btn_export);
     }
 
     private void loadData() {
@@ -85,6 +99,9 @@ public class ChronicleActivity extends Activity {
             lvRecords.setVisibility(View.VISIBLE);
         }
 
+        btnExport.setEnabled(!records.isEmpty());
+        btnExport.setAlpha(records.isEmpty() ? 0.4f : 1.0f);
+
         // Update statistics
         LiturgyDbHelper.SummaryStats stats = dbHelper.getSummaryStats();
         tvStatTotalCommunicants.setText(String.valueOf(stats.totalCommunicants));
@@ -110,6 +127,13 @@ public class ChronicleActivity extends Activity {
             }
         });
 
+        btnExport.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                chooseExportFile();
+            }
+        });
+
         // Backup long click on ListView
         lvRecords.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
             @Override
@@ -120,6 +144,42 @@ public class ChronicleActivity extends Activity {
                 return true;
             }
         });
+    }
+
+    private void chooseExportFile() {
+        String date = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("text/csv")
+                .putExtra(Intent.EXTRA_TITLE, "letopis-" + date + ".csv");
+        try {
+            startActivityForResult(intent, REQUEST_EXPORT);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, R.string.toast_export_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_EXPORT && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            boolean exported = writeExport(data.getData());
+            Toast.makeText(this, exported ? R.string.toast_exported : R.string.toast_export_failed,
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private boolean writeExport(Uri uri) {
+        byte[] csv = ChronicleCsv.format(dbHelper.getAllRecords()).getBytes(StandardCharsets.UTF_8);
+        // "wt" truncates, in case the user picked an existing longer file
+        try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+            if (out == null) return false;
+            out.write(csv);
+        } catch (IOException | RuntimeException e) {
+            Log.e("ChronicleActivity", "Could not export the chronicle", e);
+            return false;
+        }
+        return true;
     }
 
     private void showDeleteDialog(final LiturgyRecord record) {

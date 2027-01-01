@@ -45,5 +45,9 @@
     <string name="dialog_delete_msg">Да ли желите да обришете овај запис из Летописа?</string>
     <string name="btn_delete">Обриши</string>
     <string name="toast_saved">Запис успешно сачуван у Летопис</string>
+    <string name="toast_save_failed">Упис није успео. Број је сачуван, покушајте поново.</string>
+    <string name="action_export">Извези</string>
+    <string name="toast_exported">Летопис је извезен</string>
+    <string name="toast_export_failed">Извоз Летописа није успео</string>
     <string name="toast_deleted">Запис обрисан из Летописа</string>
 </resources>
