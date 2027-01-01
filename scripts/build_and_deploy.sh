@@ -42,6 +42,7 @@ echo "[3/6] Compiling Java source files..."
 javac --release 8 -encoding UTF-8 -cp "$PLATFORM" -d build/classes \
     build/gen/org/orthodox/communioncounter/R.java \
     src/org/orthodox/communioncounter/model/LiturgyRecord.java \
+    src/org/orthodox/communioncounter/model/ChronicleCsv.java \
     src/org/orthodox/communioncounter/db/LiturgyDbHelper.java \
     src/org/orthodox/communioncounter/LiturgyAdapter.java \
     src/org/orthodox/communioncounter/MainActivity.java \
@@ -71,9 +72,10 @@ ls -lh build/CommunionCounter.apk
 if adb devices | grep -q "411f811418a560e7.*device"; then
     echo "=== Deploying to Galaxy Note 10.1 tablet ==="
     if ! adb install -r build/CommunionCounter.apk; then
-        echo "Updating app signature: reinstalling cleanly..."
-        adb uninstall org.orthodox.communioncounter
-        adb install build/CommunionCounter.apk
+        echo "ERROR: install failed. The app on the tablet was left as it was, with all its records." >&2
+        echo "Do not uninstall it to get past this: that deletes the whole Chronicle." >&2
+        echo "If the signature does not match, build with the keystore that signed the installed app." >&2
+        exit 1
     fi
     echo "=== Launching Communion Counter on tablet ==="
     adb shell am start -n org.orthodox.communioncounter/.MainActivity

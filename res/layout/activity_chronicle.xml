@@ -52,6 +52,20 @@
                 android:textColor="@color/parchment_muted"
                 android:textSize="15sp" />
         </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_export"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/border_gold"
+            android:text="@string/action_export"
+            android:textColor="@color/gold_bright"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:paddingLeft="18dp"
+            android:paddingTop="10dp"
+            android:paddingRight="18dp"
+            android:paddingBottom="10dp" />
     </LinearLayout>
 
     <!-- Summary Statistics Banner -->
